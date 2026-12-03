@@ -13,7 +13,13 @@ public class HashTable<K, V> {
         private V value;
         private Entry<K, V> next;
 
-        // saves the key, value, and next entry
+         /* Creates a table entry containing a specified key value pair
+         * that is linked to the specified next entry.
+         * @param key: the key for current entry
+         * @param value: the value for current entry
+         * @param next: the next item in the bucket chain of Entry type if it exists
+         * @return none
+         */
         private Entry(K key, V value, Entry<K, V> next) {
             this.key = key;
             this.value = value;
@@ -24,30 +30,47 @@ public class HashTable<K, V> {
     private Entry<K, V>[] buckets;
     private int size;
 
-    // starts an empty table
+    /* Creates an empty hash table with predetermrined 
+    *  number of distinct buckets that elements belong to
+    *  @param none
+    *  @return none
+    */
     public HashTable() {
         buckets = newBuckets(MIN_CAPACITY);
     }
 
-    // makes a bucket array of this capacity
+    /* Creates an empty bucket array with the specified capacity.
+     * @param capacity: the number of buckets to create
+     * @return new empty bucket array
+     */
     @SuppressWarnings("unchecked")
     private Entry<K, V>[] newBuckets(int capacity) {
         return (Entry<K, V>[]) new Entry<?, ?>[capacity];
     }
 
-    // gets the bucket for a key
+    /* Converts a key's hash code to a valid bucket index.
+     * @param key: the key cooresponding to target bucket
+     * @param capacity: the number of buckets available
+     * @return bucket index for the key
+     */
     private int index(K key, int capacity) {
         int hash = Objects.hashCode(key);
         hash ^= hash >>> 16;
         return Math.floorMod(hash, capacity);
     }
 
-    // number of entries
+    /* Gets the number of key-value entries in a hashtable.
+     * @param none
+     * @return number of entries in a table
+     */
     public int size() {
         return size;
     }
 
-    // finds the value for a key, null if missing
+    /* Get a value associated with a given key if it exists
+     * @param key: the key to search for
+     * @return the associated value, or null
+     */
     public V get(K key) {
         int bucket = index(key, buckets.length);
         Entry<K, V> entry = buckets[bucket];
@@ -61,7 +84,10 @@ public class HashTable<K, V> {
         return null;
     }
 
-    // adds a key or updates its value
+    /* Adds an entry or replaces the value of an existing mapping.
+     * @param key: the key to add or update; null is allowed
+     * @param value: the value to associate with key
+     */
     public void put(K key, V value) {
         int bucket = index(key, buckets.length);
         Entry<K, V> entry = buckets[bucket];
@@ -83,7 +109,10 @@ public class HashTable<K, V> {
         size++;
     }
 
-    // removes a key and returns its value, or null
+    /* Removes a key and returns its cooresponding value if it exists
+     * @param key: the key to remove
+     * @return the removed value, or null
+     */
     public V remove(K key) {
         int bucket = index(key, buckets.length);
         Entry<K, V> entry = buckets[bucket];
@@ -110,7 +139,10 @@ public class HashTable<K, V> {
         return null;
     }
 
-    // rebuilds the table with a new capacity
+    /* Rebuilds the hash table using the specified capacity as its size
+     * @param capacity: the number of buckets in the rebuilt table
+     * @return none
+     */
     private void resize(int capacity) {
         Entry<K, V>[] oldBuckets = buckets;
         buckets = newBuckets(capacity);
