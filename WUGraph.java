@@ -13,7 +13,10 @@ public class WUGraph {
         private Node<T> previous;
         private Node<T> next;
 
-        /** Constructs a list node containing item. */
+        /* Constructs a list node containing an item
+         * @param item: the item stored in the node
+         * @return none
+         */
         private Node(T item) {
             this.item = item;
         }
@@ -23,7 +26,10 @@ public class WUGraph {
         private Node<T> first;
         private int size;
 
-        /** Adds item to the front and returns its new list node. */
+        /* Adds an item to the front of this list and returns new list node
+         * @param item: the item to add
+         * @return the new node containing item
+         */
         private Node<T> add(T item) {
             Node<T> node = new Node<>(item);
             node.next = first;
@@ -37,7 +43,10 @@ public class WUGraph {
             return node;
         }
 
-        /** Removes node, which must belong to this list. */
+        /* Removes a node from this list and updates the surrounding links
+         * @param node: the node to remove
+         * @return none
+         */
         private void remove(Node<T> node) {
             if (node.previous == null) {
                 first = node.next;
@@ -60,7 +69,10 @@ public class WUGraph {
         private final DList<Edge> adjacencyList = new DList<>();
         private Node<Vertex> listNode;
 
-        /** Constructs an isolated internal vertex representing item. */
+        /* Constructs an isolated internal vertex representing a specific item
+         * @param item: the original object represented by the vertex
+         * @return none
+         */
         private Vertex(Object item) {
             this.item = item;
         }
@@ -73,37 +85,57 @@ public class WUGraph {
         private Node<Edge> nodeU;
         private Node<Edge> nodeV;
 
-        /** Constructs an edge between u and v with the specified weight. */
+        /* Constructs an edge between two vertices with a specified weight
+         * @param u: the first endpoint
+         * @param v: the second endpoint
+         * @param weight: the edge weight
+         * @return none
+         */
         private Edge(Vertex u, Vertex v, int weight) {
             this.u = u;
             this.v = v;
             this.weight = weight;
         }
 
-        /** Returns the other endpoint given an incident vertex. */
+        /* Gets the endpoint opposite an incident vertex on this edge
+         * @param vertex: one endpoint of this edge
+         * @return the oppoosite endpoint of this edge
+         */
         private Vertex other(Vertex vertex) {
             return vertex == u ? v : u;
         }
     }
 
-    /** Constructs an empty weighted undirected graph. */
+    /* Constructs an empty weighted undirected graph
+     * @param none
+     * @return none
+     */
     public WUGraph() {
         vertices = new HashTable<>();
         edges = new HashTable<>();
         vertexList = new DList<>();
     }
 
-    /** Returns the number of vertices in the graph. */
+    /* Gets the number of vertices currently in the graph
+     * @param none
+     * @return number of vertices in graph
+     */
     public int vertexCount() {
         return vertexList.size;
     }
 
-    /** Returns the number of undirected edges in the graph. */
+    /* Gets the number of undirected edges currently in the graph
+     * @param none
+     * @return number of edges in graph
+     */
     public int edgeCount() {
         return edges.size();
     }
 
-    /** Returns a new array containing every original vertex object. */
+    /* Creates an array containing every original vertex object in the graph
+     * @param none
+     * @return new array containing all vertices from original array
+     */
     public Object[] getVertices() {
         Object[] result = new Object[vertexCount()];
         Node<Vertex> current = vertexList.first;
@@ -117,7 +149,10 @@ public class WUGraph {
         return result;
     }
 
-    /** Adds vertex if an equal vertex is not already present. */
+    /* Adds a vertex unless an equal vertex is already present
+     * @param vertex the object to add as a vertex
+     * @return none
+     */
     public void addVertex(Object vertex) {
         if (isVertex(vertex)) {
             return;
@@ -128,12 +163,18 @@ public class WUGraph {
         vertices.put(vertex, internal);
     }
 
-    /** Returns true if a vertex equal to vertex is present. */
+    /* Tests whether the graph contains a vertex equal to an object
+     * @param vertex: object to search for
+     * @return true if an equal vertex is present, otherwise false
+     */
     public boolean isVertex(Object vertex) {
         return vertices.get(vertex) != null;
     }
 
-    /** Returns the degree of vertex, counting self-edges once, or 0 if absent. */
+    /* Gets a vertex's degree, counting a self-edge once
+     * @param vertex: target vertex whose degree is analyzed
+     * @return the vertex degree, or 0 if vertex is absent
+     */
     public int degree(Object vertex) {
         Vertex internal = vertices.get(vertex);
 
@@ -144,7 +185,10 @@ public class WUGraph {
         return internal.adjacencyList.size;
     }
 
-    /** Returns a new Neighbors object for vertex, or null if absent or isolated. */
+    /* Creates a neighbor-and-weight listing for a vertex
+     * @param vertex: the vertex whose incident edges are requested
+     * @return a new Neighbors object, or null if vertex is absent or isolated
+     */
     public Neighbors getNeighbors(Object vertex) {
         Vertex internal = vertices.get(vertex);
 
@@ -174,7 +218,12 @@ public class WUGraph {
         return result;
     }
 
-    /** Adds or updates the edge between u and v with weight, if both exist. */
+    /* Adds or updates an edge between two vertices, if both exist
+     * @param u: first endpoint of the undirected edge
+     * @param v: second endpoint of the undirected edge
+     * @param weight: the weight to assign to the edge
+     * @return none
+     */
     public void addEdge(Object u, Object v, int weight) {
         Vertex first = vertices.get(u);
         Vertex second = vertices.get(v);
@@ -201,12 +250,20 @@ public class WUGraph {
         edges.put(pair, edge);
     }
 
-    /** Returns true if an edge exists between u and v. */
+    /* Tests whether an edge connects two vertices
+     * @param u: one endpoint to search from
+     * @param v: the other endpoint to search for
+     * @return true if the edge exists, otherwise false
+     */
     public boolean isEdge(Object u, Object v) {
         return edges.get(new VertexPair(u, v)) != null;
     }
 
-    /** Returns the weight of the edge between u and v, or 0 if absent. */
+    /* Gets the weight of an edge between two vertices
+     * @param u: one endpoint of the edge
+     * @param v: the other endpoint of the edge
+     * @return the edge weight, or 0 if edge doesn't exist
+     */
     public int weight(Object u, Object v) {
         Edge edge = edges.get(new VertexPair(u, v));
 
@@ -217,7 +274,11 @@ public class WUGraph {
         return edge.weight;
     }
 
-    /** Removes the edge between u and v if it exists. */
+    /* Removes the edge between two vertices when that edge exists
+     * @param u: one endpoint of the edge
+     * @param v: the other endpoint of the edge
+     * @return none
+     */
     public void removeEdge(Object u, Object v) {
         Edge edge = edges.remove(new VertexPair(u, v));
 
@@ -232,7 +293,10 @@ public class WUGraph {
         }
     }
 
-    /** Removes vertex and all incident edges if vertex exists. */
+    /* Removes a vertex and every edge incident to it if the vertex exists
+     * @param vertex: vertex object to remove
+     * @return none
+     */
     public void removeVertex(Object vertex) {
         Vertex internal = vertices.get(vertex);
 
