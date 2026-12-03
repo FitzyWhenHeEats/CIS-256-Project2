@@ -13,7 +13,7 @@ public class HashTable<K, V> {
         private V value;
         private Entry<K, V> next;
 
-         /* Creates a table entry containing a specified key value pair
+         /* Creates an entry containing a specified key value pair
          * that is linked to the specified next entry.
          * @param key: the key for current entry
          * @param value: the value for current entry
@@ -67,7 +67,7 @@ public class HashTable<K, V> {
         return size;
     }
 
-    /* Get a value associated with a given key if it exists
+    /* Gets a value associated with a given key if it exists
      * @param key: the key to search for
      * @return the associated value, or null
      */
@@ -85,8 +85,9 @@ public class HashTable<K, V> {
     }
 
     /* Adds an entry or replaces the value of an existing mapping.
-     * @param key: the key to add or update; null is allowed
+     * @param key: the key to add or update
      * @param value: the value to associate with key
+     * @return none
      */
     public void put(K key, V value) {
         int bucket = index(key, buckets.length);

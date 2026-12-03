@@ -5,11 +5,11 @@ import set.*;
 
 public class Kruskal {
 
-  /**
-   * Running time:  O(|V| + |E| log |E|).
-   *
-   * @param g The weighted, undirected graph whose MST we want to compute
-   * @return A newly constructed WUGraph representing the MST of g
+  /* Constructs a minimum spanning tree containing every vertex of a graph
+   * and a minimum-weight set of edges connecting each connected component.
+   * Running time: O(|V| + |E| log |E|).
+   * @param g the weighted, undirected graph with MST to be computed
+   * @return a new graph containing the original vertices representing MST of original graph
    */
 
   public static WUGraph minSpanTree(WUGraph g) {
@@ -17,25 +17,26 @@ public class Kruskal {
     Object[] vertices = g.getVertices();
     int numVertices = vertices.length;
 
-    // Copy every vertex into T and give each one a unique integer
     VertexMap ids = new VertexMap(numVertices);
     for (int i = 0; i < numVertices; i++) {
       t.addVertex(vertices[i]);
       ids.put(vertices[i], i);
     }
 
-    // Collect every edge
     int totalDegree = 0;
     for (int i = 0; i < numVertices; i++) {
       totalDegree += g.degree(vertices[i]);
     }
+
     KEdge[] edges = new KEdge[totalDegree];
     int numEdges = 0;
+
     for (int i = 0; i < numVertices; i++) {
       Neighbors neigh = g.getNeighbors(vertices[i]);
       if (neigh == null) {
         continue;
       }
+
       for (int j = 0; j < neigh.neighborList.length; j++) {
         int otherId = ids.get(neigh.neighborList[j]);
         if (i < otherId) {
@@ -45,12 +46,11 @@ public class Kruskal {
       }
     }
 
-    // Sort the edges by weight in O(|E| log |E|).
     mergeSort(edges, numEdges);
 
-    // Scan edges in order, add an edge to T whenever its endpoints are in different sets then merge
     DisjointSets sets = new DisjointSets(numVertices);
     int added = 0;
+
     for (int k = 0; k < numEdges && added < numVertices - 1; k++) {
       KEdge e = edges[k];
       int root1 = sets.find(e.u);
@@ -65,55 +65,85 @@ public class Kruskal {
     return t;
   }
 
-  //mergeSort() sorts the first n entries of an array of edges by weight in ascending order. 
-  private static void mergeSort(KEdge[] a, int n) {
-    if (n < 2) {
+  /* Sorts the first numberOfEdges entries of an edge array in ascending order
+   * @param edges: the array containing the edges to sort
+   * @param numberOfEdges: the number of leading array entries to sort
+   * @return none
+   */
+  private static void mergeSort(KEdge[] edges, int numberOfEdges) {
+
+    if (numberOfEdges < 2) {
       return;
     }
-    KEdge[] temp = new KEdge[n];
-    mergeSort(a, temp, 0, n - 1);
+
+    KEdge[] temporaryEdges = new KEdge[numberOfEdges];
+    mergeSort(edges, temporaryEdges, 0, numberOfEdges - 1);
   }
 
-  //mergeSort() recursively sorts a[lo..hi] by weight
-  private static void mergeSort(KEdge[] a, KEdge[] temp, int lo, int hi) {
-    if (lo >= hi) {
+  /* Sorts the edge array by weight.
+   * @param edges: the array containing the edges to sort
+   * @param temporaryEdges: workspace used during merging
+   * @param low: the first index of the portion to sort
+   * @param high: the last index of the portion to sort
+   * @return none
+   */
+  private static void mergeSort(KEdge[] edges, KEdge[] temporaryEdges,
+                                int low, int high) {
+    if (low >= high) {
       return;
     }
-    int mid = lo + (hi - lo) / 2;
-    mergeSort(a, temp, lo, mid);
-    mergeSort(a, temp, mid + 1, hi);
-    merge(a, temp, lo, mid, hi);
+    int middle = low + (high - low) / 2;
+
+    mergeSort(edges, temporaryEdges, low, middle);
+    mergeSort(edges, temporaryEdges, middle + 1, high);
+    merge(edges, temporaryEdges, low, middle, high);
   }
 
-  //merge() merges the sorted ranges into one sorted range
-  private static void merge(KEdge[] a, KEdge[] temp, int lo, int mid,
-                            int hi) {
-    for (int k = lo; k <= hi; k++) {
-      temp[k] = a[k];
+  /* Merges two adjacent sorted portions of an edge array into one sorted
+   * portion.
+   * @param edges: the array whose two sorted portions are merged
+   * @param temporaryEdges: workspace used to preserve the portions while they
+   *                      are merged
+   * @param low: the first index of the portions
+   * @param middle: the last index of the first portion
+   * @param high: the last index of the second portion
+   * @return none
+   */
+  private static void merge(KEdge[] edges, KEdge[] temporaryEdges, int low,
+                            int middle, int high) {
+    for (int index = low; index <= high; index++) {
+      temporaryEdges[index] = edges[index];
     }
-    int i = lo;
-    int j = mid + 1;
-    for (int k = lo; k <= hi; k++) {
-      if (i > mid) {
-        a[k] = temp[j++];
-      } else if (j > hi) {
-        a[k] = temp[i++];
-      } else if (temp[j].weight < temp[i].weight) {
-        a[k] = temp[j++];
+
+    int firstIndex = low;
+    int secondIndex = middle + 1;
+
+    for (int index = low; index <= high; index++) {
+      if (firstIndex > middle) {
+        edges[index] = temporaryEdges[secondIndex++];
+      } else if (secondIndex > high) {
+        edges[index] = temporaryEdges[firstIndex++];
+      } else if (temporaryEdges[secondIndex].weight <
+                 temporaryEdges[firstIndex].weight) {
+        edges[index] = temporaryEdges[secondIndex++];
       } else {
-        a[k] = temp[i++];      
+        edges[index] = temporaryEdges[firstIndex++];
       }
     }
   }
 
 
   private static class KEdge {
-    private int u;
-    private int v;
-    private int weight;
+    private final int u;
+    private final int v;
+    private final int weight;
 
-    //Constructs an edge between vertex ids u and v with the given weight.
-     
+    /* Creates an edge between two vertex identifiers with the given weight.
+     * @param u: the identifier of the first endpoint
+     * @param v: the identifier of the second endpoint
+     * @param weight: the edge's weight
+     * @return none
+     */
     private KEdge(int u, int v, int weight) {
       this.u = u;
       this.v = v;
@@ -122,16 +152,24 @@ public class Kruskal {
   }
 
   
-  //VertexMap uses the objects' hashCode() and equals(), so two equal objects are the same key
   private static class VertexMap {
     private Entry[] buckets;
     private int size;
 
+    /* Creates a map accomodating the specified number of entries.
+     * @param expected: the expected number of vertex mappings
+     * @return none
+     */
     private VertexMap(int expected) {
       buckets = new Entry[nextPrime(Math.max(expected, 1))];
       size = 0;
     }
 
+    /* Adds an entry or replaces the value of an existing mapping.
+     * @param key: the vertex to add or update
+     * @param value: the value to associate with key
+     * @return none
+     */
     private void put(Object key, int value) {
       int b = index(key, buckets.length);
       for (Entry e = buckets[b]; e != null; e = e.next) {
@@ -147,7 +185,10 @@ public class Kruskal {
       }
     }
 
-    //get() returns the id mapped to key, or -1 if key is absent.
+    /* Gets a value associated with a given key if it exists
+     * @param key: the vertex object to find
+     * @return the targeted identifier, or -1 if value doesn't exist
+     */
     private int get(Object key) {
       for (Entry e = buckets[index(key, buckets.length)]; e != null;
            e = e.next) {
@@ -159,10 +200,14 @@ public class Kruskal {
     }
 
 
-    //resize() rehashes every entry into a new bucket array
+    /* Rebuilds every mapping into a bucket array with the specified length.
+     * @param newLength: the number of buckets in the new array
+     * @return none
+     */
     private void resize(int newLength) {
       Entry[] old = buckets;
       buckets = new Entry[newLength];
+      
       for (int i = 0; i < old.length; i++) {
         Entry e = old[i];
         while (e != null) {
@@ -176,13 +221,20 @@ public class Kruskal {
     }
 
 
-    //index() compresses key's hash code into a bucket index
+    /* Converts a key's hash code into a valid bucket index.
+     * @param key: the key whose bucket is requested
+     * @param length: the number of buckets
+     * @return: the bucket index for key
+     */
     private static int index(Object key, int length) {
       int h = key.hashCode() % length;
       return h < 0 ? h + length : h;
     }
 
-    //nextPrime() returns the smallest prime that is at least n
+    /* Gets the smallest prime number greater than or equal to a specified value
+     * @param n: number representing lower bound of prime search
+     * @return: the smallest prime number at least n
+     */
     private static int nextPrime(int n) {
       if (n <= 2) {
         return 2;
@@ -194,7 +246,10 @@ public class Kruskal {
       return p;
     }
 
-    //isPrime() returns true if odd number n is prime
+    /* Tests whether a positive odd number is prime.
+     * @param n: the number to test
+     * @return true when n is prime; otherwise false
+     */
     private static boolean isPrime(int n) {
       for (int d = 3; (long) d * d <= n; d += 2) {
         if (n % d == 0) {
@@ -205,10 +260,17 @@ public class Kruskal {
     }
 
     private static class Entry {
-      private Object key;
+      private final Object key;
       private int value;
       private Entry next;
 
+      /* Creates an entry containing a specified key value pair
+      * that is linked to the specified next entry.
+      * @param key: the key for current entry
+      * @param value: the value for current entry
+      * @param next: the next item in the bucket chain of Entry type if it exists
+      * @return none
+      */
       private Entry(Object key, int value, Entry next) {
         this.key = key;
         this.value = value;
