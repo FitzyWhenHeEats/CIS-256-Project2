@@ -1,10 +1,11 @@
 /* WUGTest.java */
 
+package graph;
+
 /**
  * The WUGTest class tests the WUGraph class.
  */
 
-import graph.*;
 
 public class WUGTest {
 
