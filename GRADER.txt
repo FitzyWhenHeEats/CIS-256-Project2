@@ -1,0 +1,32 @@
+PROJECT 2 - GRADER
+
+1. Hash Tables
+    Two seperate hash tables were implemented. The first was a vertex hash table mapping application-provided 
+    vertices to internal vertex objects, while the other was an edge hash table mapping VertexPair 
+    objects to internal edge representations.
+
+    The hash table class was implemented with entries being of a general Entry type so the vertex and edge
+    tables could each include their respective elements. 
+
+2. Vertex Representation
+    Each vertex is composed of an internal vertex object that references the original vertex object,
+    a list of adjacent vertices, and its degree.
+
+    Both a hash table and doubly linked list are used to represent vertices. The hash table maps application
+    provided vertices to their cooresponding internal verrtices, while the doubly linked list was used
+    to allow forward and backward traversal and removal of vertices.
+
+3. Edge Representation
+    Edges consist of 
+
+4. removeVertex() - O(d)
+
+
+5. getVertices() - O(|V|)
+
+
+6. WUGraph Implementation
+
+
+7. Kruskal Implementation
+
