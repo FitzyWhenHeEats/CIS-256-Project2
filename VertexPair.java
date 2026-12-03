@@ -7,13 +7,21 @@ public final class VertexPair {
     private final Object u;
     private final Object v;
 
-    /** Constructs an unordered pair of vertices u and v. */
+    /* Creates an unordered pair containing two vertices.
+     * @param u: first vertex in the pair
+     * @param v: second vertex in the pair
+     * @return none
+     */
     public VertexPair(Object u, Object v) {
         this.u = u;
         this.v = v;
     }
 
-    /** Returns true if obj contains the same vertices in either order. */
+    /* Compares this pair with another object regardless of vertex order
+     * @param obj: the object to compare with this pair
+     * @return true if obj is a VertexPair containing equal vertices in either
+     * order, otherwise false
+     */
     @Override
     public boolean equals(Object obj) {
         if (!(obj instanceof VertexPair)) {
@@ -27,7 +35,10 @@ public final class VertexPair {
                 Objects.equals(v, pair.u));
     }
 
-    /** Returns an order-independent hash code for this vertex pair. */
+    /* Computes a hash code that is the same for both orders of this pair.
+     * @param none
+     * @return hash code for the two vertices
+     */
     @Override
     public int hashCode() {
         int a = mix(Objects.hashCode(u));
@@ -38,7 +49,10 @@ public final class VertexPair {
 
     private static final int HASH_MULTIPLIER = 0x9e3779b9;
 
-    /** Returns a mixed version of hash to improve bucket distribution. */
+    /* Mixes the bits of a hash code
+     * @param hash: the hash code to mix
+     * @return: mixed hash code
+     */
     private static int mix(int hash) {
         hash *= HASH_MULTIPLIER;
         return hash ^ (hash >>> 16);
