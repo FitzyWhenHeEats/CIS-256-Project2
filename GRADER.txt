@@ -1,9 +1,9 @@
 PROJECT 2 - GRADER
 
 1. Hash Tables
-    Two seperate hash tables were implemented. The first was a vertex hash table mapping application-provided 
-    vertices to internal vertex objects, while the other was an edge hash table mapping VertexPair 
-    objects to internal edge representations.
+    Two seperate hash tables were implemented for internal representations of vertices and edges. Searches,
+    insertions, and removals of vertex and edge hash tables are quick and efficient and are not dependent
+    on traversing the graph's linkedd lists.
 
     The hash table class was implemented with entries being of a general Entry type so the vertex and edge
     tables could each include their respective elements. 
