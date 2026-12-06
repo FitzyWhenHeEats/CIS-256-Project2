@@ -21,13 +21,14 @@ PROJECT 2 - GRADER
     VertexPair to an edge. The stored node help to remove an edge from both lists easier.
 
 4. removeVertex() - O(d)
-    This method looks up a vertex in the hash table and removes the adjacent edges until the list is empty. Since 
-    each removal is O(1), d number of removals would mean this method achieves O(d).
+    This method looks up a vertex in the hash table and removes its adjacent edges from both the adjacency lists 
+    and the edge hash table until its list is empty. Since each removal takes O(1) time, with d number of removals 
+    this would mean the removal process takes O(d) time.
 
 5. getVertices() - O(|V|)
     This method achieves O(|V|) because it passes over the linked list for the vertices. The method counts each 
-    stored object for each vertex. This makes it a constant and returns a new array rather than return the list 
-    already there.
+    stored object for each vertex. This makes it a constant and returns a new array while keeping the original
+    list of vertices preserved.
 
 6. WUGraph Implementation
     We used  hash tables for vertices and edges to allow for efficient insertion and removal, 
