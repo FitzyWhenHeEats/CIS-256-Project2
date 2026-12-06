@@ -30,12 +30,11 @@ PROJECT 2 - GRADER
     already there.
 
 6. WUGraph Implementation
-    Our foundation for making the WUGraph involves hash tables and a doubly linked list. The hash tables allow
-    for efficient insertion and removal, while the doubly linked list asissts in searches and traversal 
-    through different paths of vertices. Each vertex contains incident edges and neighboring vertices 
-    which complements the traversal process. Edges are identifies by the pair of vertices that 
-    are connetced by them, which makes them easily accessible by avoiding a search of 
-    unnecessary vertices.
+    We used  hash tables for vertices and edges to allow for efficient insertion and removal, 
+    while a doubly linked list was used to asisst the search and traversal of vertices. 
+    Each vertex contains incident edges and neighboring vertices which complements the 
+    traversal process. Edges are identifies by the pair of vertices that  are connetced 
+    by them, which makes them easily accessible by avoiding a search of unnecessary vertices.
 
 7. Kruskal Implementation
     We first created a minimum spaanning tree algorithm using a WUgraph as the graph to be changed. The vertices 
