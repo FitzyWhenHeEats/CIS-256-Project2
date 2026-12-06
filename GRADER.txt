@@ -31,16 +31,16 @@ PROJECT 2 - GRADER
 
 6. WUGraph Implementation
     We used  hash tables for vertices and edges to allow for efficient insertion and removal, 
-    while a doubly linked list was used to asisst the search and traversal of vertices. 
+    while a doubly linked list was used to assist the search and traversal of vertices. 
     Each vertex contains incident edges and neighboring vertices which complements the 
-    traversal process. Edges are identifies by the pair of vertices that  are connetced 
-    by them, which makes them easily accessible by avoiding a search of unnecessary vertices.
+    traversal process. Edges are identifies by the pair of vertices that are connected 
+    by them, which makes them easily accessible by avoiding a search for unnecessary vertices.
 
 7. Kruskal Implementation
-    We first created a minimum spaanning tree algorithm using a WUgraph as the graph to be changed. The vertices 
-    from the original graph were mapped onto an internal vertex hash map, with seperate chaining being used to 
+    We first created a minimum spanning tree algorithm using a WUgraph as the graph to be changed. The vertices 
+    from the original graph were mapped onto an internal vertex hash map, with separate chaining being used to 
     assign each vertex an identifier to use with a set. The set is implemented using the disjoint sets data structure.
     to track connected vertices without repeatedly traversing the graph. Edges are organized in an KEdge array, which 
     connects two vertices and the weight between them, which is crucial in the minimum spanning tree implementation.
-    Addditionally, wwe included a merge sort algorithm to sort edges smallest weight in the disjoint set.
+    Additionally, we included a merge sort algorithm to sort edges with the smallest weight in the disjoint set.
 
