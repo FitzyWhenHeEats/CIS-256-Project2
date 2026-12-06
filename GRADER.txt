@@ -10,20 +10,24 @@ PROJECT 2 - GRADER
 
 2. Vertex Representation
     Each vertex is composed of an internal vertex object that references the original vertex object,
-    a list of adjacent vertices, and its degree.
+    a list of incident vertices, and it's own node in the vertex list.
 
     Both a hash table and doubly linked list are used to represent vertices. The hash table maps application
-    provided vertices to their cooresponding internal verrtices, while the doubly linked list was used
+    provided vertices to their cooresponding internal vertices, while the doubly linked list was used
     to allow forward and backward traversal and removal of vertices.
 
 3. Edge Representation
-    Edges consist of 
+    Edges consist of two endpoints, it's weight, and it's node for each edge in the list. The hash table maps a 
+    VertexPair to an edge. The stored node help to remove an edge from both lists easier.
 
 4. removeVertex() - O(d)
-
+    This method looks up a vertex in the hash table and removes the adjacent edges until the list is empty. Since 
+    each removal is O(1), d number of removals would mean this method achieves O(d).
 
 5. getVertices() - O(|V|)
-
+    This method achieves O(|V|) because it passes over the linked list for the vertices. The method counts each 
+    stored object for each vertex. This makes it a constant and returns a new array rather than return the list 
+    already there.
 
 6. WUGraph Implementation
     Our foundation for making the WUGraph involves hash tables and a doubly linked list. The hash tables allow
